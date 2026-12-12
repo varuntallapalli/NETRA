@@ -23,7 +23,7 @@ const rovers=[
     {id:"R-03",zone:"Library",status:"Offline",battery:10,temperature:30,distance:3.4},
     {id:"R-04",zone:"R&D Block",status:"Offline",battery:60,temperature:33,distance:4.4},
     {id:"R-05",zone:"Hostel Gate",status:"Online",battery:70,temperature:37,distance:5},
-    {id:"R-05",zone:"Food Court",status:"Online",battery:67,temperature:40,distance:6},
+    {id:"R-06",zone:"Food Court",status:"Online",battery:67,temperature:40,distance:6},
 ];
 
 //Update the KPI Dashboard
@@ -93,3 +93,16 @@ function renderFleet(rovers)
     }
 }
 renderFleet(rovers);
+
+document.getElementById("rover-search")
+.addEventListener("input", function(event) {
+
+    const searchTerm = event.target.value.toLowerCase();
+
+    const filteredRovers = rovers.filter(rover =>
+        rover.id.toLowerCase().includes(searchTerm)
+    );
+
+    renderFleet(filteredRovers);
+
+});
