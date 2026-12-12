@@ -1,72 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title> NETRA ROVER</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRA-Robot Monitoring System</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
 </head>
 <body>
+
+    <!-- ===========HEADER SECTION============== -->
+
+    <!-- Contains project logo, navigation, system status, mission button -->
     <header class="topbar">
-        <!-- This for logo brand -->
+
+        <!-- Project branding -->
         <div class="brand">
             <div class="brand-logo">N</div>
             <div>
                 <h1>NETRA</h1>
-                <p>ROVER MONITORING SYSTEM</p>
+                <p>ROVER</p>
             </div>
         </div>
-        <!--This block is for navigation  -->
+
+        <!-- Navigation links to differnt dashboard sections -->
         <nav>
-            
-           <a href="#Dashboard">Dashboard</a>
-            <a href="#Fleet">Fleet</a>
-            <a href="#Telementry">Telementry</a>
-           <a href="#Alerts">Alerts</a>
-            
+            <a href="#dashboard">Dashborad</a>
+            <a href="#fleet">Fleet</a>
+            <a href="#telemetry">Telemetry</a>
+            <a href="#alerts">Alerts</a>
         </nav>
-        
-    <!-- This block shows the system is in online and time -->
-    <div class="header-right">
-        <span class="online-dot"></span>
-        <span>SYSTEM ONLINE</span>
-        <strong id="clock">--:--:--</strong>
-    </div>
-        <!-- This is for dispatch mission button -->
-         <button id="Dispatch-open" type="button">Dispatch Mission</button>
 
-    </div>
-</header>
-<h2>This is the part of example</h2>
-<!--============================Header section====================================-->
-<main class="page">
+        <!-- Displays system status and live clock -->
+        <div class="header-right">
+            <span class="online-dot"></span>
+            <span>SYSTEM ONLINE</span>
+            <strong id="clock">--:--:--</strong>
+        </div>
 
-    <section class="kpi-grid">
-    <article class="kpi-card">
-        
-        <span>ROVERS ONLINE</span>
-        <h1 id="online-count">6/6</h1>
-        <P>Active rover units</P>
+        <!-- Open the mission dispatch popup -->
+        <button id="dispatch-open" type="button">+Dispatch Mission</button>
+
+       
+
+    </header>
+
+    <!-- =====DASHBOARD============ -->
+
+    <main class="page">
+
+        <!-- ===========KPI CARDS======= -->
+        <section class="kpi-grid">
+            <article class="kpi-card">
+                <span>ROVERS ONLINE</span>
+                <h2 id="online-count">6 / 6</h2>
+                <p>Active Rover Units</p>
+            </article>
+
+             <article class="kpi-card">
+                <span>AVERGAE BATTERYE</span>
+                <h2 id="average-battery">76 %</h2>
+                <p>Fleet battery level</p>
+            </article>
+
+            <article class="kpi-card">
+                <span>OPEN ALERTS</span>
+                <h2 id="alert-count">0</h2>
+                <p>Requires Attention</p>
+            </article>
+
+             <article class="kpi-card">
+                <span>DISTANCE TODAY</span>
+                <h2 id="distance">12 km</h2>
+                <p>Total simulated distance</p>
+            </article>
+
+        </section>
+        <!-- ===========Dashboard Heading======= -->
+        <section id="dashboard" class="section-heading">
+            <div>
+                <h2>Fleet Overview</h2>
+                <p>Monitor all campus rover activities</p>
+            </div>
+            <span class="live-tag">LIVE MONITORING</span>
+        </section>
+    <!-- ===========Fleet Table======= -->
+        <section class="panel" id="fleet">
+            <div class="panel-title">
+                <div>
+                    <h2>Fleet Management</h2>
+                    <p>Campus rover information</p>
+                </div>
+                <input type="search" id="rover-search" placeholder="Search Rover...">
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rover ID</th>
+                            <th>Zone</th>
+                            <th>Status</th>
+                            <th>Battery</th>
+                            <th>Temperature</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fleet-body">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+       <section class="dashboard-grid">
+
+    <!-- Rover Image -->
+    <article class="panel">
+        <div class="panel-title">
+            <div>
+                <h2>3D Digital Twin</h2>
+                <p>Rover visualization and simulation</p>
+            </div>
+            <span class="live-tag">LIVE MODE</span>
+        </div>
+
+        <img src="rover_model.png" alt="Rover Model" class="rover-media">
     </article>
 
-    <article class="kpi-card">
-        <span>AVERAGE BATTERY</span>
-        <h1 id="average-battery">85%</h1>
-        <P>Fleet battery level</P>
+    <!-- Rover Video -->
+    <article class="panel">
+        <div class="panel-title">
+            <div>
+                <h2>Rover Rotation</h2>
+                <p>Rover visualization and simulation</p>
+            </div>
+            <span class="live-tag">LIVE MODE</span>
+        </div>
+
+        <video src="roverRotation.mp4"
+               class="rover-media"
+               controls
+               autoplay
+               muted
+               loop
+               playsinline>
+        </video>
     </article>
 
-    <article class="kpi-card">
-        <span>OPEN ALERTS</span>
-        <h1 id="alert-count">2</h1>
-        <P>Requires attention</P>
-    </article>
-
-    <article class="kpi-card">
-        <span>DISTANCE TODAY</span>
-        <h1 id="distance-today">10 km</h1>
-        <P>Total distance covered</P>
-
-    </article>
-    </section>
-</main>
+</section>
+    </main> 
+    <footer>
+        <p>@copy;NETRA MONITORING SYSTEM 2026</p>
+    </footer>
+ <!-- Connects the external javascript file -->
+        <script src="script.js"></script>   
 </body>
 </html>
